@@ -3,6 +3,36 @@ entries:
   maildev:
   - apiVersion: v2
     appVersion: 2.2.1
+    created: "2026-12-29T17:29:27.30003102Z"
+    description: SMTP Server + Web Interface for viewing and testing emails during
+      development.
+    digest: 05d433096c783b5fa99eb9f0dd25daa19eae00b9c30a0df1ab00f6df8c12c901
+    home: https://maildev.danfarrelly.com/
+    icon: https://avatars1.githubusercontent.com/u/26743469
+    keywords:
+    - maildev
+    - smtp
+    - nodemailer
+    - smtp-server
+    - mailcatcher
+    - testing
+    - development
+    - developer-tools
+    - nodejs
+    maintainers:
+    - email: jtudelag@users.noreply.github.com
+      name: jtudelag
+    - email: splitt3r@users.noreply.github.com
+      name: splitt3r
+    name: maildev
+    sources:
+    - https://github.com/maildev/helm
+    type: application
+    urls:
+    - https://github.com/maildev/helm/releases/download/maildev-0.2.1/maildev-0.2.1.tgz
+    version: 0.2.1
+  - apiVersion: v2
+    appVersion: 2.2.1
     created: "2026-07-07T00:35:00.880032026Z"
     description: SMTP Server + Web Interface for viewing and testing emails during
       development.
@@ -31,4 +61,4 @@ entries:
     urls:
     - https://github.com/maildev/helm/releases/download/maildev-0.2.0/maildev-0.2.0.tgz
     version: 0.2.0
-generated: "2026-07-07T00:35:00.880040271Z"
+generated: "2026-12-29T17:29:27.300036909Z"
