@@ -1,0 +1,4 @@
+web:
+  disable: true
+ports:
+  smtp: 2525

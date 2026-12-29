@@ -61,3 +61,16 @@ Create the name of the service account to use
 {{- default "default" .Values.serviceAccount.name }}
 {{- end }}
 {{- end }}
+
+{{/* Probe the SMTP listener when the web server is disabled. */}}
+{{- define "maildev.probe" -}}
+{{- if .Values.web.disable -}}
+tcpSocket:
+  port: {{ .Values.ports.smtp }}
+{{- else -}}
+httpGet:
+  path: {{ .Values.probePath | quote }}
+  port: {{ .Values.ports.web }}
+  scheme: {{ ternary "HTTPS" "HTTP" .Values.https.enabled }}
+{{- end }}
+{{- end }}

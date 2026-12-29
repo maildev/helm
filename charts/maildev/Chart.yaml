@@ -1,7 +1,7 @@
 apiVersion: v2
 name: maildev
 version: 0.3.0
-appVersion: 2.2.1
+appVersion: 3.0.1
 type: application
 description: SMTP Server + Web Interface for viewing and testing emails during development.
 keywords:
@@ -14,7 +14,7 @@ keywords:
 - development
 - developer-tools
 - nodejs
-home: https://maildev.github.io/maildev/
+home: https://maildev.danfarrelly.com/
 icon: https://avatars1.githubusercontent.com/u/26743469
 sources:
 - https://github.com/maildev/helm
