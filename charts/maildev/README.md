@@ -23,6 +23,8 @@ Not listing here the more general paramaters such as tolerations, nodeSelectors,
 
 | Parameter                            | Description                                                                                       | Default                                     |
 |-------------------------------------:|:--------------------------------------------------------------------------------------------------|:--------------------------------------------|
+| **image.tag**                        | Override the MailDev image tag. Defaults to the chart appVersion.                                | `""` (appVersion)                           |
+| **probePath**                        | Web health endpoint for liveness and readiness. Ignored when `web.disable` is true.               | `/api/healthz`                              |
 | **verbose**                          | Enable verbose logging, `--verbose`.                                                             | `false`                                     |
 | **extraArgs**                        | Extra CLI args appended after the chart-generated flags, for options not modelled below.         | `[]`                                        |
 | **extraEnv**                         | Extra container env vars (list of `name`/`value` or `valueFrom` entries), for options not modelled below. | `[]`                              |
@@ -44,6 +46,23 @@ Not listing here the more general paramaters such as tolerations, nodeSelectors,
 | **https.cert**                | The file path to the ssl cert file, `MAILDEV_HTTPS_CERT`.                                         |                                             |
 | **incoming.user**             | SMTP user for incoming emails, `MAILDEV_INCOMING_USER`.                                           |                                             |
 | **incoming.pass**             | SMTP password for incoming emails, `MAILDEV_INCOMING_PASS`.                                       |                                             |
+
+## Upgrading to chart 0.3.0
+
+The default image changes from MailDev 2.2.1 to 3.0.1. Both liveness and
+readiness probes now use `/api/healthz`, which works with web authentication
+enabled. If you configure a base path, include it in `probePath`.
+
+To stay on MailDev 2.2.1, set both values in your overrides:
+
+```yaml
+image:
+  tag: "2.2.1"
+probePath: /healthz
+```
+
+With `web.disable: true`, both probes check for a TCP connection on
+`ports.smtp` (default `1025`). This works with either image.
 
 ## Test it
 

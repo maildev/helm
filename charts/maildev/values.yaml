@@ -3,7 +3,7 @@ replicaCount: 1
 image:
   repository: maildev/maildev
   pullPolicy: IfNotPresent
-  # Overrides the image tag whose default is the chart appVersion.
+  # Override the chart appVersion. For 2.2.1, also set probePath to /healthz.
   tag: ""
 
 # Enable verbose logging (--verbose).
@@ -57,6 +57,10 @@ ports:
   smtp: 1025
   # MAILDEV_WEB_PORT
   web: 1080
+
+# Web health endpoint for liveness and readiness. When web.disable is true,
+# both probes use TCP on ports.smtp instead.
+probePath: /api/healthz
 
 # MAILDEV_HTTPS
 https:

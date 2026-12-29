@@ -108,13 +108,9 @@ spec:
           {{- toYaml . | nindent 10 }}
           {{- end }}
           livenessProbe:
-            httpGet:
-              path: /healthz
-              port: {{ .Values.ports.web }}
+            {{- include "maildev.probe" . | nindent 12 }}
           readinessProbe:
-            httpGet:
-              path: /healthz
-              port: {{ .Values.ports.web }}
+            {{- include "maildev.probe" . | nindent 12 }}
           resources:
             {{- toYaml .Values.resources | nindent 12 }}
           {{- if .Values.outgoingRelay.autoRelay.enabled }}
